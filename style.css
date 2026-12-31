@@ -1,16 +1,151 @@
+:root {
+  --bg: #0f171a;
+  --card: #162226;
+  --ink: #eef6f7;
+  --soft: #9fb3b8;
+  --brand: #1f9d8b;
+  --mark: #2bb6a3;
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  padding-bottom: 150px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 12px 14px 150px;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 2rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+nav button {
+  padding: 10px 16px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+nav .on,
+.main {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+article.rent {
+  border-color: var(--mark);
+}
+
+article h3,
+article p {
+  margin: 0 0 6px;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.row a {
+  background: var(--brand);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
 }
 
 #add {
-  bottom: 12px !important;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  height: 46px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
   z-index: 9998;
 }
 
 #owner-contact {
-  bottom: 66px !important;
+  position: fixed !important;
+  bottom: 68px !important;
+  left: 14px !important;
+  right: 14px !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  gap: 8px !important;
   background: #111827 !important;
+  padding: 6px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  z-index: 9999;
+}
+
+dialog {
+  width: min(94vw, 460px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+form button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
 }
