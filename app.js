@@ -19,6 +19,10 @@ function formatPrice(price) {
   return num.toLocaleString("en-US") + " $";
 }
 
+function cleanPhone(phone) {
+  return String(phone || "").replace(/[^\d+]/g, "");
+}
+
 function renderProperties() {
   const q = (searchEl?.value || "").trim().toLowerCase();
 
@@ -40,10 +44,14 @@ function renderProperties() {
   }
 
   listEl.innerHTML = filtered
-    .map(
-      (item) => `
+    .map((item) => {
+      const rawPhone = cleanPhone(item.phone);
+      const waNumber = rawPhone.replace(/^\+/, "");
+      const titleEsc = (item.title || "").replace(/"/g, "&quot;");
+
+      return `
       <article class="card">
-        ${item.image_url ? `<img src="${item.image_url}" alt="${item.title || ""}" loading="lazy">` : ""}
+        ${item.image_url ? `<img src="${item.image_url}" alt="${titleEsc}" loading="lazy">` : ""}
         <div class="card-body">
           <h3>${item.title || ""}</h3>
           <p class="meta">${item.area || ""} • ${item.type === "rent" ? "کرێ" : "فرۆشتن"}</p>
@@ -51,12 +59,19 @@ function renderProperties() {
           <p class="details">
             ${item.size ? `ڕووبەر: ${item.size} م²` : ""}
             ${item.rooms ? ` • ژوور: ${item.rooms}` : ""}
-            ${item.phone ? ` • مۆبایل: ${item.phone}` : ""}
           </p>
+          <div class="actions">
+            ${
+              rawPhone
+                ? `<a class="btn call" href="tel:${rawPhone}">پەیوەندی (${item.phone})</a>
+                   <a class="btn wa" href="https://wa.me/${waNumber}" target="_blank" rel="noopener">واتسئەپ</a>`
+                : ""
+            }
+          </div>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
