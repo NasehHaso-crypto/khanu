@@ -89,9 +89,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const box = document.createElement("div");
   box.id = "owner-contact";
   box.style.cssText =
-    "position:fixed;bottom:76px;left:16px;right:16px;z-index:9999;display:flex;gap:10px;justify-content:center;background:#111827;padding:10px 12px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);";
+    "position:fixed;bottom:84px;left:12px;right:12px;z-index:9999;display:flex;gap:8px;background:rgba(17,24,39,0.95);padding:6px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(8px);";
   box.innerHTML =
-    '<a href="tel:+9647501995235" style="flex:1;text-align:center;text-decoration:none;background:#16a34a;color:#fff;padding:10px 12px;border-radius:10px;font-weight:700;">پەیوەندی: 07501995235</a>' +
-    '<a href="https://wa.me/9647501995235" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;background:#2563eb;color:#fff;padding:10px 12px;border-radius:10px;font-weight:700;">واتسئاپ</a>';
+    '<a href="tel:+9647501995235" style="flex:1;text-align:center;text-decoration:none;background:#16a34a;color:#fff;padding:9px 8px;border-radius:9px;font-weight:700;font-size:13px;white-space:nowrap;">پەیوەندی · 07501995235</a>' +
+    '<a href="https://wa.me/9647501995235" target="_blank" rel="noopener" style="flex:0 0 auto;text-align:center;text-decoration:none;background:#2563eb;color:#fff;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13px;white-space:nowrap;">واتسئاپ</a>';
   document.body.appendChild(box);
 });
