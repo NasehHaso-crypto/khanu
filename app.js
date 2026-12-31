@@ -1,12 +1,14 @@
-<!-- بەشی پەیوەندی -->
-<div style="text-align: center; padding: 20px; background: #f8f9fa; margin-top: 30px; direction: rtl;">
-  <h3>بۆ پەیوەندی و دانانی خانوو و عەرز</h3>
-  <p>تەلەفۆن / واتسئاپ:</p>
-  <a href="tel:+9647501995235
-  style="display: inline-block; margin: 5px; padding: 10px 20px; background: #0d6efd; color: white; text-decoration: none; border-radius: 6px;">
-    📞 پەیوەندیکردن: 9647501995235
-  </a>
-  <a href="https://wa.me/9647501995235target="_blank" style="display: inline-block; margin: 5px; padding: 10px 20px; background: #25D366; color: white; text-decoration: none; border-radius: 6px;">
-    💬 واتسئاپ
-  </a>
-</div>
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.createElement("div");
+  box.style.cssText =
+    "position:fixed;bottom:16px;left:16px;right:16px;z-index:999;display:flex;gap:10px;justify-content:center;background:#111827;padding:10px 12px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);";
+  box.innerHTML = `
+    <a href="tel:+9647501995235" style="flex:1;text-align:center;text-decoration:none;background:#16a34a;color:#fff;padding:10px 12px;border-radius:10px;font-weight:700;">
+      پەیوەندی: 07501995235
+    </a>
+    <a href="https://wa.me/9647501995235" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;background:#2563eb;color:#fff;padding:10px 12px;border-radius:10px;font-weight:700;">
+      واتسئاپ
+    </a>
+  `;
+  document.body.appendChild(box);
+});
