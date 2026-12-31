@@ -1,15 +1,36 @@
 const KEY = 'khanu-homes';
 const $ = s => document.querySelector(s);
 let filter = 'all';
-let homes = [
-  {id:1,title:'خانووی نموونە',area:'بەختیاری، هەولێر',type:'sale',price:185000,size:200,rooms:4,phone:'07500000000'},
-  {id:2,title:'شوقەی نموونە',area:'سەرچنار، سلێمانی',type:'rent',price:450,size:120,rooms:2,phone:'07700000000'}
-];
-try { homes = JSON.parse(localStorage.getItem(KEY)) || homes; } catch (e) {}
+let homes = [];
+try { homes = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+const photoLabel = document.createElement('label');
+photoLabel.textContent = 'وێنەی خانوو یان زەوی';
+const photoInput = document.createElement('input');
+photoInput.type = 'file';
+photoInput.accept = 'image/*';
+photoLabel.append(photoInput);
+$('#form h2').after(photoLabel);
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(homes)); }
-  catch (e) { alert('پاشەکەوت نەکرا'); }
+  try { localStorage.setItem(KEY, JSON.stringify(homes)); return true; }
+  catch (e) { alert('پاشەکەوت نەکرا، بیرگە پڕ بووە'); return false; }
+}
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = img.width * s;
+      c.height = img.height * s;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      ok(c.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = fail;
+    img.src = URL.createObjectURL(file);
+  });
 }
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -23,6 +44,13 @@ function show() {
     (filter === 'all' || h.type === filter) && (h.title + ' ' + h.area).includes(q));
   $('#list').replaceChildren(...found.map(h => {
     const card = el('article', '', h.type);
+    if (h.photo) {
+      const img = el('img', '');
+      img.src = h.photo;
+      img.alt = h.title;
+      img.style.cssText = 'width:100%;border-radius:8px';
+      card.append(img);
+    }
     const call = el('a', 'پەیوەندی');
     call.href = 'tel:' + h.phone;
     const del = el('button', 'سڕینەوە');
@@ -41,7 +69,7 @@ function show() {
       row);
     return card;
   }));
-  if (!found.length) $('#list').append(el('p', 'هیچ خانوویەک نەدۆزرایەوە. گەڕانەکە بگۆڕە یان خانوویەک زیاد بکە.'));
+  if (!found.length) $('#list').append(el('p', 'هیچ خانوویەک نییە. دوگمەی زیادکردن دابگرە.'));
 }
 $('#search').oninput = show;
 $('#filters').onclick = e => {
@@ -52,9 +80,16 @@ $('#filters').onclick = e => {
 };
 $('#add').onclick = () => $('#sheet').showModal();
 $('#close').onclick = () => $('#sheet').close();
-$('#form').onsubmit = e => {
+$('#form').onsubmit = async e => {
   e.preventDefault();
-  homes.unshift({id: Date.now(), ...Object.fromEntries(new FormData(e.target))});
-  save(); e.target.reset(); $('#sheet').close(); show();
+  const home = {id: Date.now(), ...Object.fromEntries(new FormData(e.target))};
+  const file = photoInput.files[0];
+  if (file) {
+    try { home.photo = await shrink(file); }
+    catch (err) { alert('وێنەکە نەکرایەوە'); return; }
+  }
+  homes.unshift(home);
+  if (!save()) { homes.shift(); return; }
+  e.target.reset(); $('#sheet').close(); show();
 };
 show();
