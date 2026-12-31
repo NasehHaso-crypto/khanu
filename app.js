@@ -1,8 +1,24 @@
-const KEY = 'khanu-homes';
+// ئەم دوو دێڕە پڕ بکەرەوە
+const SUPA_URL = 'https://nasehhaso.supabase.co';
+const SUPA_KEY = 'sb_publishable_XXXX';
 const $ = s => document.querySelector(s);
 let filter = 'all';
 let homes = [];
-try { homes = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+async function api(path, options = {}) {
+  const r = await fetch(SUPA_URL + '/rest/v1/' + path, {
+    ...options,
+    headers: {apikey: SUPA_KEY, 'Content-Type': 'application/json'}
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r;
+}
+async function load() {
+  try {
+    homes = await (await api('homes?select=*&order=id.desc&limit=50')).json();
+    show();
+  } catch (e) { alert('خانووەکان نەهێنران، ئینتەرنێت بپشکنە'); }
+}
 
 const photoLabel = document.createElement('label');
 photoLabel.textContent = 'وێنەی خانوو یان زەوی';
@@ -12,10 +28,6 @@ photoInput.accept = 'image/*';
 photoLabel.append(photoInput);
 $('#form h2').after(photoLabel);
 
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(homes)); return true; }
-  catch (e) { alert('پاشەکەوت نەکرا، بیرگە پڕ بووە'); return false; }
-}
 function shrink(file) {
   return new Promise((ok, fail) => {
     const img = new Image();
@@ -53,14 +65,8 @@ function show() {
     }
     const call = el('a', 'پەیوەندی');
     call.href = 'tel:' + h.phone;
-    const del = el('button', 'سڕینەوە');
-    del.onclick = () => {
-      if (!confirm('دڵنیایت دەیسڕیتەوە؟')) return;
-      homes = homes.filter(x => x.id !== h.id);
-      save(); show();
-    };
     const row = el('div', '', 'row');
-    row.append(call, del);
+    row.append(call);
     card.append(
       el('p', '$' + Number(h.price).toLocaleString('en-US') + (h.type === 'rent' ? ' مانگانە' : ''), 'price'),
       el('h3', h.title),
@@ -82,14 +88,16 @@ $('#add').onclick = () => $('#sheet').showModal();
 $('#close').onclick = () => $('#sheet').close();
 $('#form').onsubmit = async e => {
   e.preventDefault();
-  const home = {id: Date.now(), ...Object.fromEntries(new FormData(e.target))};
-  const file = photoInput.files[0];
-  if (file) {
-    try { home.photo = await shrink(file); }
-    catch (err) { alert('وێنەکە نەکرایەوە'); return; }
-  }
-  homes.unshift(home);
-  if (!save()) { homes.shift(); return; }
-  e.target.reset(); $('#sheet').close(); show();
+  const form = e.target;
+  const btn = form.querySelector('[type=submit]');
+  const home = Object.fromEntries(new FormData(form));
+  btn.disabled = true;
+  try {
+    const file = photoInput.files[0];
+    if (file) home.photo = await shrink(file);
+    await api('homes', {method: 'POST', body: JSON.stringify(home)});
+    form.reset(); $('#sheet').close(); await load();
+  } catch (err) { alert('پاشەکەوت نەکرا، دووبارە هەوڵ بدەرەوە'); }
+  btn.disabled = false;
 };
-show();
+load();
